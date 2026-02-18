@@ -1,0 +1,530 @@
+
+
+to make filament resourse
+
+
+php artisan make:filament-resource Brand --generate
+
+ php artisan make:filament-resource Order --view
+
+
+ *********************
+ when i open the order from order list to view
+ there an relation for this page with another
+ these will make us to make relation manager
+
+
+ to create and define relation manager
+  php artisan make:filament-relation-manager (nameResourse) (name of relation)(name of attribute )
+
+         php artisan make:filament-relation-manager OrderResource address street_address
+
+
+**************
+as statistic card for count the number of order status
+
+to make stats overview widget for order stats  we write
+            php artisan make:filament-widget [NameOfWidget] --resource=[NameOfResourse]
+
+            php artisan make:filament-widget OrderStats --resource=OrderResource
+
+            then choose stats overview
+            then yes of admin panal
+
+
+    the output /
+
+           INFO  Filament widget [App\Filament\Resources\Orders\Widgets\OrderStats] created successfully.
+
+           INFO  Make sure to register the widget in [App\Filament\Resources\Orders\OrderResource::getWidgets()], and add it to a page in the resource.
+
+
+to make tabs to filter table :
+        getTabs() inside ListOrder class
+        we
+           هذه الدالة تُستخدم لإنشاء تبويبات (Tabs) لتصفية البيانات في الجدول حسب شرط معيّن (مثل status).
+
+
+
+to make orders relation maneger for user model
+
+php artisan make:filament-relation-manager [parent Resource] orders {any columnn in orders table}
+
+php artisan make:filament-relation-manager UserResource orders id
+
+
+        * there an ordersRelaionManager file inside failment/resourse/User/RelationManager
+        * to make order relation vesible in user form  >>go to userResourse to register the getRelations()   >>     return [ AddressRelationManager::class ];
+        * i need the order list appear as view not need to make new order here > go to ordersRelaionManager to hide new order button and assousiate one also
+        * i don;t want to form , i can delete  form function
+
+
+latest order in dashboard
+
+
+        php artisan make:filament-widget {name OF widget} [--flag]
+
+        php artisan make:filament-widget LatestOrders --table
+            we put the column name which we want and and if we need to make colspan full we put this
+
+                protected int | string | array  $columnSpan = 'full';
+
+
+for statistic in dashboard (put at welcome admin widget at the same position )
+* I NEDD TO remove the welcome admin widget > go to AdminPanalProvider > make commit for {account widget}
+* at the same position in AdminPanalProvider call the OrderStats from app/filament/resource/order/wedgit
+* to make the stats at the top of dashboard we write in Latestorder file this command {    protected static ?int $sort=2; }
+
+*
+*
+*
+*
+*
+*
+*
+
+*** global search in model resourse with one {column search }
+        copy this line from filament document at the global search
+
+*** i need to search at user model
+        go to user resourse and put this global search
+
+    protected static ?string $recordTitleAttribute = {name of column in model resourse };
+    // i put this in UserResourse , BrandResourse , CategoryResourse
+    protected static ?string $recordTitleAttribute = 'name';
+
+*
+*
+*
+*
+*
+*
+* global search with more than one column search at UserResource
+
+ i put it at last UserResource {there can }
+
+//globally search attribute across more than one column
+
+        public static function getGloballySearchableAttributes(): array
+    {
+        return ['name','email'];
+    }
+
+
+
+    ******sorting navigation item *******
+i want to re arrange the list [Brands,Category,Order,Product,User] in the admin panal
+i need to arange it as {User,brand,category,product ,order}
+
+put this properity in UserResourse
+    protected static? int $navigationSort=1;             for UserResource
+    protected static ?int $navigationSort=2;             for BrandResourse
+    protected static ?int $navigationSort=3;             for CategoryResourse
+    protected static ?int $navigationSort=4;             for productResourse
+    protected static ?int $navigationSort=5;             for OrderResource
+
+
+
+end user panal
+
+////////       i will use tailwind css  document ==> fremewok guides ==> choose laravel
+** left create new project becase i maked  this before
+write this {npm install tailwindcss @tailwindcss/vite}
+
+
+
+node_modules appear as folder
+
+
+//////////       then install preline ==> it is open source UI component
+
+** run     npm install preline
+** add this to app.css
+
+        /* Preline UI */
+        @import "../../node_modules/preline/variants.css";
+        @source "../../node_modules/preline/dist/*.js";
+
+
+** add this to app.js
+        // index.js
+        import 'preline'
+
+
+
+/////////         install livewire
+**   composer require livewire/livewire
+
+********  make layout    ==>     php artisan livewire:layout
+  ==> it will maked inside resources/views/components/layouts/app.blade.php
+    handel in previous file
+** remove and delete welcome.blade.php
+
+******** make component     ==> php artisan make:livewire HomePage
+    ==> it will create two file
+      app/Livewire//HomePage.php
+      resources\views/livewire/home-page.blade.php
+
+
+** go to routes/web.php     ==> remove default route make the rout for home page class
+
+** run in terminal
+          php artisan make:livewire partials.navbar       ==> 2 file class and balde
+          php artisan make:livewire partials.footer       ==> 2 file class and balde
+
+
+but the code inside blades
+then go to layout/app.blade.php
+    put         @livewire('partials.navbar')
+                @livewire('partials.footer')
+
+
+open home folder from ready code
+
+copy hero section and paste at home-page.blade.php
+copy brand-section and paste at home-page.blade.php
+copy categories-section and paste at home-page.blade.php
+copy customer-review-section and paste at home-page.blade.php
+
+
+** make category page for the category navbar
+        ==>php artisan make:livewire CategoriesPage       ==> 2 file class and balde
+        copy file from ready code for category-page
+
+        ** make route at web.php
+
+
+** make products page for the product navbar
+        ==>php artisan make:livewire ProductsPage       ==> 2 file class and balde
+        copy file from ready code for products-page
+
+        ** make route at web.php
+
+** make cart page for the cart navbar
+        ==>php artisan make:livewire CartPage       ==> 2 file class and balde
+        copy file from ready code for cart-page
+
+        ** make route at web.php
+
+
+** make product-detailes page for the product page
+        ==>php artisan make:livewire ProductsDetailesPage       ==> 2 file class and balde
+        copy file from ready code for products-detailes-page
+
+        ** make route at web.php
+
+
+
+** make my-order-page for the product navbar
+        ==>php artisan make:livewire MyOrdersPage       ==> 2 file class and balde
+        copy file from ready code for my-order-page
+
+        ** make route at web.php
+
+
+
+
+** make order-detailes page for the product navbar
+        ==>php artisan make:livewire OrdersDetailPage      ==> 2 file class and balde
+        copy file from ready code for order-detaile-page
+
+        ** make route at web.php
+
+
+do the same auth pages
+
+
+
+because nav bar is not daynamic go to
+        livewire documentation
+        ********* wire:navigate  ==> feaure make pages navigation much faster ==> with this wire navigate there no reload slowly to go to another page
+        it make pages like single page applicatoin SPA
+        put wire:navigate to all anchor <a>   ==> there not loading for all pages only load the only page {it appear as blue line at the top of page to reload the page }
+
+
+
+
+13
+
+
+make home page dynamic and categories page dynamic also
+
+==> we fetch all the data wtich related to component from databse
+==> for each home page sectoin
+
+all the logic inside app/livewire
+==> use Attribute classes ==> go to HomePage.php
+        like
+        #[Title('Home Page-Home')]         ==>this home page title
+                                            go to all pages and make the title
+
+==> get brand section
+1. fetch the brand section (at home page )from database (by make instanse from brand class where is_active =1)
+                    $brands= Brand::where('is_active',1)->get();        // if brand is_active display in home page
+
+2.  then return $brands in array for the view
+            return view('livewire.home-page',["brands"=>$brands]);
+
+3. go to brand section in home-page.blade.php   in home section remove the repeted card which is ready written and keep only one brand as looping elment
+4. put  the  item which i kept at the point 3 between  foreach directive
+
+                @foreach($brands as $brand)
+
+                        item wtich i kept  {looping element }
+
+                @endforeach
+
+5.use wire-key="{{unique element like id}} ==> this is good practeis thats put at the parent element of the looping element {at the outer  <div> }
+
+
+
+==> get category section in home page and category page , with the same steps
+
+
+
+
+
+
+***********     don't rely with 'DOMContentLoaded ' inside addEventListener() replace it with  'livewire:navigated'
+                this because humbrger menue (|||) not work in responsive small page
+
+                    document.addEventListener('DOMContentLoaded',()=>{
+
+                    })
+
+                    document.addEventListener('livewire:navigated',()=>{
+                        window.HSStaticMethods.autoInit();
+
+                    })
+
+
+
+
+
+
+
+==>   make products page features like  filtring brands, categories, and products status and fetch products
+** for making filter i define public array in product page for selected category and brand
+            public $selected_categories=[];
+            public $selected_brands=[];
+
+
+**then put this in product blade
+
+    wire:model.live="selected_categories"
+    wire:model.live="selected_brands"
+
+** then  i will store the checked category and brand as query string in url
+use this
+        #[Url]
+        with this url livewire attribute when i check for laptops and smart phone it will display it in url
+                http://e-commerce.test/products?selected_categories[0]=1&selected_categories[1]=2
+
+
+** then use filters logic for selected_categories
+            // to make filter Logic
+        if (!empty($this->selected_categories)){
+            $productQuery->whereIn('category_id',$this->selected_categories);
+        }
+
+
+                // to make filter Logic
+        if (!empty($this->selected_brands)){
+            $productQuery->whereIn('brand_id',$this->selected_brands);
+
+        }
+
+
+
+i maked the same thing for featured product and on_sale product and price rang and sort by price and by latest
+==> first make public varible with #[URL]
+==> then handel the blade page
+==> then make filter condition in the class
+
+
+
+**** on thing that should do
+in home page make sure that when i press on the category move me to product page which have only the category which selected ,
+and when i prees on brand in home page go to product which have only brand
+
+    "/products?selected_brands[0]={{$brand->id}}"
+    "/products?selected_categories[0]={{$category->id}}"
+
+
+
+
+
+
+
+*****************        Cart Managment          ************
+
+
+
+
+in app directory make directory called     (Helpers)     inside it make file CartMangement.php
+
+==> we maked all thing related to cart managment and now i will use all static method inside livewire componant classes
+==> in product page ==> there an (add ti cart )button
+==> in product detailes page there an (add to cart ) button  and there an incremnt and decremnt to quantity
+
+
+
+
+to make logic for cart count in navigation
+
+==>  go to Navbar class and
+        define vartiable(    public $total_count=0; )  and
+        define the amount()  function
+        define #[On('name of event')]     ==>  update-cart-count
+        define updateCartCount() method   without reloading page
+
+
+==> go to product class page and
+
+        make (add product to cart ) method  and then update the total_amount and send to navbar componant
+
+        //send event from this product class to navbar componant ==> this the count in the cart navbar button
+        $this->dispatch('update-cart-count',total_count:$total_count)->to(Navbar::class)  ;
+
+
+==> go to product blade page
+    put    wire:click.prevent="addToCart({{$product->id}})"    ==> to prevent reload the page when addToCart()  is work
+
+
+
+
+
+==> go to navbar.blade and replace static number with {{$total_count}}
+
+
+
+==> go to product class and put this for loading  { wire:loading}
+        and this for loading specific item when press and call method {wire:target="addToCart({{$product->id}})"}
+        and this for remove when loading {wire:loading.remove}
+                    <span wire:loading wire:target="addToCart({{$product->id}})">Adding ... </span>
+
+
+
+
+********  to get alert for  succefull affing to cart go  and install the package from github
+
+three sweat alert
+
+  1.       https://github.com/jantinnerezo/livewire-alert         ==> install tthis
+               composer require jantinnerezo/livewire-alert
+
+2. follow all instruction in the github redmi file to install
+
+3. put the LivewireAlert to function which related to this function
+
+        LivewireAlert::title('Success')
+        ->text('Product added to cart successfully!')
+        ->success()
+        ->timer(3000) // Dismisses after 3 seconds
+        ->toast()
+        ->position('bottom-end')
+        ->show();
+
+
+
+
+
+**   work with product detiles page to add to cart button
+ there an incremnt + button
+ there decrement button -
+ there an add to cart button
+
+ three function to handel logic
+
+
+
+
+** cart page
+
+ ==>       define variable for quantity and total amount with thier function
+
+
+==>      make static <td>  which it inside <tbody>    dynamic  by put it inside   ==> forelse()  loop
+
+
+
+
+
+*********************    Authentication  *****************************
+      register.blade.php
+1. go to all <a> and put                                                  ==>    wire:navigate
+2. go to <form> amd put                                                   ==>    wire:submit.prevent="save"
+3. go to all <input> and replace name attribute  { name="name"  } with    ==>    wire:model="name"
+4. go to all <input> and  remove all {reqiured }attribute
+
+
+go to register class and put save()
+with the same make login () function in the login class  with flash massege if wrong password
+        to get perrty alert go to  http://prelin.co    ->  documentation    ->    Alerts    ->   Danger Alert   -> copy the html
+        put it inside <form> in login.blade.php
+
+
+
+
+
+make middleware for routes then
+** when user login  remove login button and put{my order and my account according to it }
+
+go to navbar.blade.php
+
+put login button on navbar in @guest
+and logout and other releated to auth inside @auth
+
+
+
+with the same of login and register we follow frget too
+there as=n flash message for success
+
+
+restrict normal user to login in the admin panal by  using this url
+         e-commerce.test/admin   ==> only admin can be accesible to admin panal
+                from filament doc (we will change the User model to make it implements to FilamentUser and then define canAcessPanal()function )
+
+
+
+
+==> go to stripe website 
+make variable in .env for STRIPE_SECRET = 
+install  stripe php sdk
+     from github rebo {https://github.com/stripe/stripe-php}  this stripe in the terminal 
+     ==> composer require stripe/stripe-php
+     
+     use stripe on placeOrder() method in the checkoutPage.php
+
+
+
+
+******** generating Markdown Mailable *****************
+
+mail if order placed by open in checkout button 
+        php artisan make:mail OrderPlaced --markdown=mail.orders.placed
+
+                there two file 
+
+                       INFO  Mailable [C:\laragon\www\e-Commerce\app\Mail\OrderPlaced.php] created successfully.  
+                       INFO  Markdown view [C:\laragon\www\e-Commerce\resources\views\mail\orders\placed.blade.php] 
+
+make change into two files to send email as i want then make 
+                 Mail::to(request()->user())->send(new OrderPlaced($order));    before redirect to sucess page 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                 in admin panal->order  -> orderitems ->there is no items 
+                 when i /my-order/{id}   ==> which id not related to my order (this order for the other uder )  the page is opend and this erroe
+
