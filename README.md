@@ -7,6 +7,17 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Deploying on Render
+
+This repository includes a Docker image and a Render Blueprint. To deploy:
+
+1. Push the project to a Git repository and create a new Blueprint in Render from that repository.
+2. Create a PostgreSQL database with your preferred provider, then enter its connection URL as `DB_URL` when Render prompts for it. The Blueprint configures Laravel to use PostgreSQL.
+3. Set `APP_URL` to the deployed service URL and `STRIPE_SECRET` to your Stripe secret key in the Render environment settings.
+4. Deploy. The container runs Laravel migrations at startup, builds the Vite assets into the image, and serves the app on Render's `PORT`.
+
+The Blueprint uses Render's free web service plan, which is useful for a preview but can spin down when idle; free PostgreSQL databases are temporary. Use durable plans/storage for a live shop ([Render free plan limits](https://render.com/docs/free)). Product uploads on the container's local disk are ephemeral; use an S3-compatible bucket and set `FILESYSTEM_DISK=s3` if uploads must persist across deploys.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
